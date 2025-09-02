@@ -1,0 +1,346 @@
+
+:root {
+    --bg: #0f1220;
+    --card: #171a2b;
+    --muted: #aab1d0;
+    --text: #e7e9f7;
+    --primary: #6c8cff;
+    --danger: #ff6c6c;
+    --success: #4ad97b;
+    --accent: #ffd36c
+}
+
+* {
+    box-sizing: border-box
+}
+
+body {
+    margin: 0;
+    font-family: 'Exo 2', sans-serif;
+    background: var(--bg);
+    color: var(--text)
+}
+
+.topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 20px;
+    background: var(--card);
+    border-bottom: 1px solid #232846;
+
+}
+
+.topbar h1 {
+    margin: 0;
+    font-size: 18px;
+    font-family: 'Audiowide', sans-serif;
+}
+
+.topbar nav a {
+    color: var(--muted);
+    text-decoration: none;
+    margin-left: 12px
+}
+
+.topbar nav a:hover {
+    color: var(--text)
+}
+
+.topbar nav a.danger {
+    color: var(--danger)
+}
+
+.container {
+    max-width: 880px;
+    margin: 20px auto;
+    padding: 0 16px
+}
+
+.rules,
+.result,
+.scoreboard,
+section {
+    background: var(--card);
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px solid #232846;
+    margin-bottom: 16px
+}
+
+.rules ul {
+    margin: 8px 0 0 18px
+}
+
+.scoring ul {
+    margin: 8px 0 0 18px
+}
+
+.cta {
+    margin-top: 16px
+}
+
+.btn {
+    display: inline-block;
+    background: var(--primary);
+    color: #fff;
+    text-decoration: none;
+    padding: 10px 16px;
+    border-radius: 8px;
+    border: 0;
+    cursor: pointer
+}
+
+.btn.secondary {
+    background: #2a2f52
+}
+
+.btn.danger {
+    background: var(--danger)
+}
+
+.score-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px
+}
+
+.score-item {
+    background: #1f2340;
+    border: 1px solid #2b315e;
+    border-radius: 8px;
+    padding: 8px
+}
+
+.score-item.highlight {
+    border-color: var(--accent)
+}
+
+.choose-form .options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px
+}
+
+.option {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #1f2340;
+    border: 1px solid #2b315e;
+    padding: 8px 10px;
+    border-radius: 8px
+}
+
+.option input {
+    accent-color: var(--primary)
+}
+
+.badge {
+    display: inline-block;
+    padding: 6px 10px;
+    border-radius: 999px;
+    background: #2a2f52
+}
+
+.badge-pedra {
+    background: #505773
+}
+
+.badge-papel {
+    background: #4a6f6f
+}
+
+.badge-tesoura {
+    background: #6f4a6f
+}
+
+.badge-lagarto {
+    background: #6f6a4a
+}
+
+.badge-spock {
+    background: #4a5f6f
+}
+
+.shuffle {
+    text-align: center
+}
+
+.spinner {
+    display: inline-flex;
+    gap: 8px;
+    margin: 16px 0
+}
+
+.spinner .dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--primary);
+    opacity: .4;
+    animation: blink 1s infinite
+}
+
+.spinner .dot:nth-child(2) {
+    animation-delay: .2s
+}
+
+.spinner .dot:nth-child(3) {
+    animation-delay: .4s
+}
+
+@keyframes blink {
+
+    0%,
+    100% {
+        opacity: .2
+    }
+
+    50% {
+        opacity: 1
+    }
+}
+
+.result .vs {
+    margin: 0 6px;
+    color: var(--muted)
+}
+
+.reason {
+    margin-top: 8px;
+    color: var(--accent)
+}
+
+.winner {
+    margin-top: 16px;
+    padding: 16px;
+    border: 1px solid var(--success);
+    border-radius: 12px;
+    background: #172b22
+}
+
+.winner .cake {
+    font-size: 42px
+}
+
+
+/* ===== Melhorias visuais e ícones ===== */
+.rules,
+.result,
+.scoreboard,
+section {
+    box-shadow: 0 10px 30px rgba(0, 0, 0, .25)
+}
+
+.btn {
+    background: linear-gradient(180deg, var(--primary), #8aa2ff);
+    box-shadow: 0 6px 16px rgba(108, 140, 255, .25)
+}
+
+.btn:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.05)
+}
+
+.score-item.highlight {
+    outline: 1px solid var(--accent)
+}
+
+.badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    border-radius: 999px;
+    background: #2a2f52;
+    border: 1px solid #313a7a;
+    min-width: 120px;
+    justify-content: center
+}
+
+.option input:checked+.badge {
+    outline: 2px solid var(--primary);
+    box-shadow: 0 0 0 3px rgba(108, 140, 255, .2)
+}
+
+.badge::before {
+    display: inline-block
+}
+
+.badge-pedra::before {
+    content: "🪨"
+}
+
+.badge-papel::before {
+    content: "📄"
+}
+
+.badge-tesoura::before {
+    content: "✂️"
+}
+
+.badge-lagarto::before {
+    content: "🦎"
+}
+
+.badge-spock::before {
+    content: "🖖"
+}
+
+.result .vs {
+    font-weight: 600
+}
+
+.reason {
+    font-weight: 600
+}
+
+.result-win .reason {
+    color: #22c55e
+}
+
+.result-loss .reason {
+    color: #ef4444
+}
+
+.result-tie .reason {
+    color: #f59e0b
+}
+
+.choice {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: #1f2340;
+    border: 1px solid #2b315e;
+    margin-right: 8px
+}
+
+.choice::before {
+    font-size: 22px
+}
+
+.choice-pedra::before {
+    content: "🪨"
+}
+
+.choice-papel::before {
+    content: "📄"
+}
+
+.choice-tesoura::before {
+    content: "✂️"
+}
+
+.choice-lagarto::before {
+    content: "🦎"
+}
+
+.choice-spock::before {
+    content: "🖖"
+}
